@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 922" width="1600" height="922" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">How one chat message reaches the other servers</title>
+<desc id="d">A message passes a mute check and a chat filter on the game server. ServerBridge then publishes it twice to Redis. Other game servers show it with the server name, the same server ignores its own copy, and a Discord bot can read the other channel. Messages from Discord come back through a third channel.</desc>
+<defs>
+<marker id="m-request" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#33475b">
+</path>
+</marker>
+<marker id="m-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#33475b">
+</path>
+</marker>
+</defs>
+<rect width="1600" height="922" fill="#ffffff">
+</rect>
+<text x="40" y="50" font-size="30" font-weight="700" fill="#1b2430" text-anchor="start">How one chat message reaches the other servers</text>
+<text x="40" y="78" font-size="17" font-weight="400" fill="#4a5866" text-anchor="start">Archived project, read from the code. It is not a running service, and the Discord bot is not in this repository.</text>
+<rect x="40" y="112" width="1520" height="366" rx="6" fill="#f2f8fd" stroke="#2f6fbd" stroke-width="2">
+</rect>
+<text x="56" y="137" font-size="16" font-weight="700" fill="#1d5aa3" text-anchor="start">1  A player writes in the game</text>
+<text x="56" y="157" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">three plugins look at the message in this order, if they are installed</text>
+<rect x="40" y="512" width="1520" height="188" rx="6" fill="#f7f4fc" stroke="#7d63b8" stroke-width="2">
+</rect>
+<text x="56" y="537" font-size="16" font-weight="700" fill="#5b419b" text-anchor="start">2  Someone writes in Discord</text>
+<text x="56" y="557" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">the same bridge works in the other direction</text>
+<rect x="40" y="734" width="1520" height="104" rx="6" fill="#f5f6f8" stroke="#7d8998" stroke-width="2">
+</rect>
+<path d="M276,319L316,319" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M528,319L568,319" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M780,319L820,319" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M1032,319L1072,319" fill="none" stroke="#33475b" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#m-async)">
+</path>
+<path d="M1284,223L1324,223" fill="none" stroke="#33475b" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#m-async)">
+</path>
+<path d="M1284,319L1324,319" fill="none" stroke="#33475b" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#m-async)">
+</path>
+<path d="M1284,415L1324,415" fill="none" stroke="#33475b" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#m-async)">
+</path>
+<path d="M328,630L366,630" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M630,630L668,630" fill="none" stroke="#33475b" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#m-async)">
+</path>
+<path d="M932,630L970,630" fill="none" stroke="#33475b" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#m-async)">
+</path>
+<path d="M1234,630L1272,630" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<rect x="64" y="267" width="212" height="104" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<text x="79" y="306" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Player</text>
+<text x="79" y="327" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">writes in chat on</text>
+<text x="79" y="346" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">one Paper server</text>
+<rect x="316" y="267" width="212" height="104" rx="6" fill="#fdeceb" stroke="#b3261b" stroke-width="2.2">
+</rect>
+<text x="331" y="306" font-size="16.5" font-weight="700" fill="#a01f15" text-anchor="start">ServerCommands</text>
+<text x="331" y="327" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">stops the message</text>
+<text x="331" y="346" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">of a muted player</text>
+<rect x="568" y="267" width="212" height="104" rx="6" fill="#fdeceb" stroke="#b3261b" stroke-width="2.2">
+</rect>
+<text x="583" y="306" font-size="16.5" font-weight="700" fill="#a01f15" text-anchor="start">ServerFilter</text>
+<text x="583" y="327" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">stops spam and adverts,</text>
+<text x="583" y="346" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">lowers capital letters</text>
+<rect x="820" y="267" width="212" height="104" rx="6" fill="#e8f1fb" stroke="#2f6fbd" stroke-width="2.2">
+</rect>
+<text x="835" y="306" font-size="16.5" font-weight="700" fill="#1d5aa3" text-anchor="start">ServerBridge</text>
+<text x="835" y="327" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">last in line, sends only</text>
+<text x="835" y="346" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">what is still allowed</text>
+<rect x="1072" y="184" width="212" height="270" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<svg x="1084" y="300" width="38" height="38" viewBox="0 0 128 128" fill="#000">
+<path fill="#A41E11" d="M121.8 93.1c-6.7 3.5-41.4 17.7-48.8 21.6-7.4 3.9-11.5 3.8-17.3 1S13 98.1 6.3 94.9c-3.3-1.6-5-2.9-5-4.2V78s48-10.5 55.8-13.2c7.8-2.8 10.4-2.9 17-.5s46.1 9.5 52.6 11.9v12.5c0 1.3-1.5 2.7-4.9 4.4z">
+</path>
+<path fill="#D82C20" d="M121.8 80.5C115.1 84 80.4 98.2 73 102.1c-7.4 3.9-11.5 3.8-17.3 1-5.8-2.8-42.7-17.7-49.4-20.9C-.3 79-.5 76.8 6 74.3c6.5-2.6 43.2-17 51-19.7 7.8-2.8 10.4-2.9 17-.5s41.1 16.1 47.6 18.5c6.7 2.4 6.9 4.4.2 7.9z">
+</path>
+<path fill="#A41E11" d="M121.8 72.5C115.1 76 80.4 90.2 73 94.1c-7.4 3.8-11.5 3.8-17.3 1C49.9 92.3 13 77.4 6.3 74.2c-3.3-1.6-5-2.9-5-4.2V57.3s48-10.5 55.8-13.2c7.8-2.8 10.4-2.9 17-.5s46.1 9.5 52.6 11.9V68c0 1.3-1.5 2.7-4.9 4.5z">
+</path>
+<path fill="#D82C20" d="M121.8 59.8c-6.7 3.5-41.4 17.7-48.8 21.6-7.4 3.8-11.5 3.8-17.3 1C49.9 79.6 13 64.7 6.3 61.5s-6.8-5.4-.3-7.9c6.5-2.6 43.2-17 51-19.7 7.8-2.8 10.4-2.9 17-.5s41.1 16.1 47.6 18.5c6.7 2.4 6.9 4.4.2 7.9z">
+</path>
+<path fill="#A41E11" d="M121.8 51c-6.7 3.5-41.4 17.7-48.8 21.6-7.4 3.8-11.5 3.8-17.3 1C49.9 70.9 13 56 6.3 52.8c-3.3-1.6-5.1-2.9-5.1-4.2V35.9s48-10.5 55.8-13.2c7.8-2.8 10.4-2.9 17-.5s46.1 9.5 52.6 11.9v12.5c.1 1.3-1.4 2.6-4.8 4.4z">
+</path>
+<path fill="#D82C20" d="M121.8 38.3C115.1 41.8 80.4 56 73 59.9c-7.4 3.8-11.5 3.8-17.3 1S13 43.3 6.3 40.1s-6.8-5.4-.3-7.9c6.5-2.6 43.2-17 51-19.7 7.8-2.8 10.4-2.9 17-.5s41.1 16.1 47.6 18.5c6.7 2.4 6.9 4.4.2 7.8z">
+</path>
+<path fill="#fff" d="M80.4 26.1l-10.8 1.2-2.5 5.8-3.9-6.5-12.5-1.1 9.3-3.4-2.8-5.2 8.8 3.4 8.2-2.7L72 23zM66.5 54.5l-20.3-8.4 29.1-4.4z">
+</path>
+<ellipse fill="#fff" cx="38.4" cy="35.4" rx="15.5" ry="6">
+</ellipse>
+<path fill="#7A0C00" d="M93.3 27.7l17.2 6.8-17.2 6.8z">
+</path>
+<path fill="#AD2115" d="M74.3 35.3l19-7.6v13.6l-1.9.8z">
+</path>
+</svg>
+<text x="1134" y="277" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Redis</text>
+<text x="1134" y="297" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">channels</text>
+<text x="1134" y="318" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">one for the</text>
+<text x="1134" y="337" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">other servers,</text>
+<text x="1134" y="356" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">one for</text>
+<text x="1134" y="375" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">Discord</text>
+<rect x="1324" y="184" width="212" height="78" rx="6" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2.2">
+</rect>
+<text x="1339" y="219.5" font-size="16.5" font-weight="700" fill="#22641f" text-anchor="start">Other servers</text>
+<text x="1339" y="240.5" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">[SMP] name: message</text>
+<rect x="1324" y="280" width="212" height="78" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<text x="1339" y="315.5" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Same server</text>
+<text x="1339" y="336.5" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">ignores its own copy</text>
+<rect x="1324" y="376" width="212" height="78" rx="6" fill="#f7f8fa" stroke="#b5bec8" stroke-width="1.6" stroke-dasharray="6 4">
+</rect>
+<svg x="1336" y="396" width="38" height="38" viewBox="0 0 24 24" fill="#5865F2">
+<path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z">
+</path>
+</svg>
+<text x="1386" y="411.5" font-size="16.5" font-weight="700" fill="#3b4754" text-anchor="start">Discord bot</text>
+<text x="1386" y="432.5" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">separate program</text>
+<rect x="64" y="584" width="264" height="92" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<svg x="76" y="611" width="38" height="38" viewBox="0 0 24 24" fill="#5865F2">
+<path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z">
+</path>
+</svg>
+<text x="126" y="617" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Discord user</text>
+<text x="126" y="638" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">writes a</text>
+<text x="126" y="657" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">message</text>
+<rect x="366" y="584" width="264" height="92" rx="6" fill="#f7f8fa" stroke="#b5bec8" stroke-width="1.6" stroke-dasharray="6 4">
+</rect>
+<text x="381" y="617" font-size="16.5" font-weight="700" fill="#3b4754" text-anchor="start">Discord bot</text>
+<text x="381" y="638" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">separate program, puts the</text>
+<text x="381" y="657" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">message into Redis</text>
+<rect x="668" y="584" width="264" height="92" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
+</rect>
+<svg x="680" y="611" width="38" height="38" viewBox="0 0 128 128" fill="#000">
+<path fill="#A41E11" d="M121.8 93.1c-6.7 3.5-41.4 17.7-48.8 21.6-7.4 3.9-11.5 3.8-17.3 1S13 98.1 6.3 94.9c-3.3-1.6-5-2.9-5-4.2V78s48-10.5 55.8-13.2c7.8-2.8 10.4-2.9 17-.5s46.1 9.5 52.6 11.9v12.5c0 1.3-1.5 2.7-4.9 4.4z">
+</path>
+<path fill="#D82C20" d="M121.8 80.5C115.1 84 80.4 98.2 73 102.1c-7.4 3.9-11.5 3.8-17.3 1-5.8-2.8-42.7-17.7-49.4-20.9C-.3 79-.5 76.8 6 74.3c6.5-2.6 43.2-17 51-19.7 7.8-2.8 10.4-2.9 17-.5s41.1 16.1 47.6 18.5c6.7 2.4 6.9 4.4.2 7.9z">
+</path>
+<path fill="#A41E11" d="M121.8 72.5C115.1 76 80.4 90.2 73 94.1c-7.4 3.8-11.5 3.8-17.3 1C49.9 92.3 13 77.4 6.3 74.2c-3.3-1.6-5-2.9-5-4.2V57.3s48-10.5 55.8-13.2c7.8-2.8 10.4-2.9 17-.5s46.1 9.5 52.6 11.9V68c0 1.3-1.5 2.7-4.9 4.5z">
+</path>
+<path fill="#D82C20" d="M121.8 59.8c-6.7 3.5-41.4 17.7-48.8 21.6-7.4 3.8-11.5 3.8-17.3 1C49.9 79.6 13 64.7 6.3 61.5s-6.8-5.4-.3-7.9c6.5-2.6 43.2-17 51-19.7 7.8-2.8 10.4-2.9 17-.5s41.1 16.1 47.6 18.5c6.7 2.4 6.9 4.4.2 7.9z">
+</path>
+<path fill="#A41E11" d="M121.8 51c-6.7 3.5-41.4 17.7-48.8 21.6-7.4 3.8-11.5 3.8-17.3 1C49.9 70.9 13 56 6.3 52.8c-3.3-1.6-5.1-2.9-5.1-4.2V35.9s48-10.5 55.8-13.2c7.8-2.8 10.4-2.9 17-.5s46.1 9.5 52.6 11.9v12.5c.1 1.3-1.4 2.6-4.8 4.4z">
+</path>
+<path fill="#D82C20" d="M121.8 38.3C115.1 41.8 80.4 56 73 59.9c-7.4 3.8-11.5 3.8-17.3 1S13 43.3 6.3 40.1s-6.8-5.4-.3-7.9c6.5-2.6 43.2-17 51-19.7 7.8-2.8 10.4-2.9 17-.5s41.1 16.1 47.6 18.5c6.7 2.4 6.9 4.4.2 7.8z">
+</path>
+<path fill="#fff" d="M80.4 26.1l-10.8 1.2-2.5 5.8-3.9-6.5-12.5-1.1 9.3-3.4-2.8-5.2 8.8 3.4 8.2-2.7L72 23zM66.5 54.5l-20.3-8.4 29.1-4.4z">
+</path>
+<ellipse fill="#fff" cx="38.4" cy="35.4" rx="15.5" ry="6">
+</ellipse>
+<path fill="#7A0C00" d="M93.3 27.7l17.2 6.8-17.2 6.8z">
+</path>
+<path fill="#AD2115" d="M74.3 35.3l19-7.6v13.6l-1.9.8z">
+</path>
+</svg>
+<text x="730" y="617" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Redis channel</text>
+<text x="730" y="638" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">read by every</text>
+<text x="730" y="657" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">game server</text>
+<rect x="970" y="584" width="264" height="92" rx="6" fill="#e8f1fb" stroke="#2f6fbd" stroke-width="2.2">
+</rect>
+<text x="985" y="617" font-size="16.5" font-weight="700" fill="#1d5aa3" text-anchor="start">ServerBridge</text>
+<text x="985" y="638" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">takes it over on the main</text>
+<text x="985" y="657" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">thread of the game</text>
+<rect x="1272" y="584" width="264" height="92" rx="6" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2.2">
+</rect>
+<text x="1287" y="626.5" font-size="16.5" font-weight="700" fill="#22641f" text-anchor="start">All players</text>
+<text x="1287" y="647.5" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">[Discord] name: message</text>
+<text x="64" y="770" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">If Redis cannot be reached at startup</text>
+<text x="64" y="791" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">the bridge stays off, normal chat goes on</text>
+<text x="64" y="810" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">on each server by itself</text>
+<text x="580" y="770" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">If Redis fails later</text>
+<text x="580" y="791" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">the listener tries again every 5 seconds,</text>
+<text x="580" y="810" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">messages sent in between are lost</text>
+<text x="1090" y="770" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Who can write to Redis</text>
+<text x="1090" y="791" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">must be trusted: the bridge also takes</text>
+<text x="1090" y="810" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">money and console commands from it</text>
+<path d="M40 892H86" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<text x="98" y="897" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">In the game or in Discord</text>
+<path d="M322 892H368" stroke="#33475b" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#m-async)">
+</path>
+<text x="380" y="897" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">Message through Redis</text>
+<rect x="573.6" y="882" width="30" height="20" rx="5" fill="#fdeceb" stroke="#b3261b" stroke-width="2">
+</rect>
+<text x="614.6" y="897" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">Can stop the message</text>
+<rect x="800.6" y="882" width="30" height="20" rx="5" fill="#f7f8fa" stroke="#b5bec8" stroke-width="2">
+</rect>
+<text x="841.6" y="897" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">Not in this repository</text>
+</svg>

@@ -1,6 +1,6 @@
 # ServerPlugins Plugin Documentation
 
-This directory contains comprehensive documentation for all ServerPlugins plugins. Each plugin has its own dedicated documentation file with implementation details, configuration options, and usage examples.
+These pages describe the plugins of the archived [ServerPlugins](../README.md) suite: features, commands and settings. They were written while the project was active and are not updated any more. When a page and the code disagree, the code is right.
 
 ## Plugin Index
 
@@ -16,7 +16,6 @@ This directory contains comprehensive documentation for all ServerPlugins plugin
 ### Advanced Systems
 - **[ServerClaim](SERVER-CLAIM.md)** - Comprehensive chunk claiming with profiles, banks, upkeep, levels, nations, warfare, and warps
 - **[ServerBridge](SERVER-BRIDGE.md)** - Discord-Minecraft bridge with linking, daily rewards, cross-platform chat, and Redis messaging
-- **[ServerDiscord](SERVER-DISCORD.md)** - Discord bot integration with server status, player stats, and moderation commands
 
 ### Administration & Moderation
 - **[ServerAdmin](SERVER-ADMIN.md)** - Staff tools including vanish, spectator mode, X-ray detection, freeze system, and punishment GUI
@@ -33,7 +32,7 @@ This directory contains comprehensive documentation for all ServerPlugins plugin
 - **[ServerKeys](SERVER-KEYS.md)** - Crate key management with mass distribution and statistics
 
 ### Map Integration
-- **[ServerDynmap](SERVER-DYNMAP.md)** - Dynmap integration for displaying claims on web map
+- **[ServerDynmap](SERVER-DYNMAP.md)** - Dynmap integration for claims. The page is kept, but the code is not in this repository
 - **[ServerBlueMap](SERVER-BLUEMAP.md)** - BlueMap integration with POI management
 
 ### Utilities
@@ -43,34 +42,17 @@ This directory contains comprehensive documentation for all ServerPlugins plugin
 ### Proxy
 - **[ServerBridge-Velocity](SERVER-BRIDGE-VELOCITY.md)** - Velocity proxy plugin for cross-server communication
 
+### Modules without a page
+
+`server-items` has its own [guide](../server-items/GUIDE.md). `server-enchants`, `server-mobhealth`, `server-admin-velocity` and `server-resourcepack-velocity` have no page. Their settings are in the default config files of each module.
+
 ## Architecture Overview
 
 ### Dependency Hierarchy
 
-All plugins depend on **ServerAPI** as their foundation. The dependency structure is:
+All 20 Paper plugins depend on **ServerAPI**. ServerBlueMap also needs ServerClaim. The three Velocity plugins do not use ServerAPI. The picture shows the groups:
 
-```
-ServerAPI (foundation)
-    ├── ServerCore
-    ├── ServerCommands
-    ├── ServerClaim
-    │   ├── ServerDynmap
-    │   └── ServerBlueMap
-    ├── ServerBackpacks
-    ├── ServerDeathBuyback
-    ├── ServerBridge
-    ├── ServerDiscord
-    ├── ServerAdmin
-    ├── ServerAFK
-    ├── ServerArcade
-    ├── ServerBounty
-    ├── ServerKeys
-    ├── ServerStats
-    ├── ServerEvents
-    ├── ServerParkour
-    ├── ServerFilter
-    └── ServerNpcs
-```
+[![Plugin groups of the archived suite and their shared core ServerAPI](diagrams/architecture.png)](diagrams/architecture.svg)
 
 ### Common Patterns
 
@@ -96,7 +78,7 @@ ServerAPI (foundation)
 
 ```bash
 # Build all plugins
-cd /serverplugins/plugins-src && mvn clean package
+mvn clean package
 
 # Build specific plugin with dependencies
 mvn clean package -pl server-claim -am -DskipTests
@@ -105,27 +87,8 @@ mvn clean package -pl server-claim -am -DskipTests
 mvn clean package -pl server-api
 ```
 
-## Server Configuration
+## Finding your way in a module
 
-- **Minecraft Version**: 1.21.8 (Purpur fork)
-- **Java Version**: 21
-- **Worlds**: `playworld` (main), `spawn` (hub)
-- **Database**: MariaDB at `localhost:1025`
-- **Redis**: Used for cross-server messaging
-
-## Getting Help
-
-For issues or questions:
-1. Check the specific plugin's documentation file
-2. Review the CLAUDE.md file in `/serverplugins/` for project-specific guidance
-3. Check plugin.yml for command and permission details
-4. Examine schema.sql (if present) for database structure
-
-## Contributing
-
-When making changes to plugins:
-1. Read the relevant plugin documentation first
-2. Follow existing code patterns and architecture
-3. Test thoroughly on the dev server before production
-4. Update documentation if adding new features
-5. Follow the build and deployment procedures in CLAUDE.md
+1. Start with the page of the plugin in this folder.
+2. Read `plugin.yml` for the commands and permissions.
+3. Read `schema.sql`, if there is one, for the database tables.
